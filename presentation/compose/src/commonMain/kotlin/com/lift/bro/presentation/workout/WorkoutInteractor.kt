@@ -284,6 +284,7 @@ val WorkoutReducer: Reducer<CreateWorkoutState, CreateWorkoutEvent> = Reducer { 
             exercises = state.exercises.map { exerciseItem ->
                 val section = exerciseItem.sections.firstOrNull { it.id == event.sectionId }
                 if (section != null) {
+                    val lastSet = section.sets.lastOrNull { it is WorkoutSet.Performed } as? WorkoutSet.Performed
                     exerciseItem.copy(
                         sections = exerciseItem.sections.map {
                             if (it == section) {
@@ -292,8 +293,8 @@ val WorkoutReducer: Reducer<CreateWorkoutState, CreateWorkoutEvent> = Reducer { 
                                         listOf(
                                             WorkoutSet.Current(
                                                 recommendedSetId = "",
-                                                reps = 1,
-                                                weight = 45.0,
+                                                reps = lastSet?.set?.reps ?: 1,
+                                                weight = lastSet?.set?.weight ?: 45.0,
                                                 movement = section.primaryMovement
                                             )
                                         ) +
