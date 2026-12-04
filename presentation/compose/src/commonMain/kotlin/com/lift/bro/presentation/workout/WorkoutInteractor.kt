@@ -350,7 +350,6 @@ fun workoutSideEffects(
         is CreateWorkoutEvent.CopyWorkout -> {
             ApplicationScope.launch {
                 with(dependencies.workoutRepository) {
-                    // validation
                     val newWorkoutId = uuid4().toString()
                     save(
                         workout = event.workout.copy(
@@ -368,7 +367,9 @@ fun workoutSideEffects(
                                             exerciseId = newExerciseId,
                                             primaryMovement = section.primaryMovement,
                                             referenceSection = section,
-                                            recommendedSets = section.sets.map { set ->
+                                            recommendedSets = section.sets.sortedBy {
+                                                it.date
+                                            }.map { set ->
                                                 RecommendedSet(
                                                     target = when (set.bodyWeightRep) {
                                                         true -> SetTarget.Reps(
