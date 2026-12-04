@@ -1,0 +1,25 @@
+package com.lift.bro.domain.models
+
+import com.benasher44.uuid.uuid4
+import kotlinx.serialization.Serializable
+
+typealias ExerciseSectionId = String
+
+/**
+ * @property id: the id for the section
+ * @property exerciseId: the id for the parent exercise
+ * @property sets: the sets associated with this section
+ * @property movements: the movements associated with the sets in this section
+ * @property recommendedSets: sets that have been recommended for this section (ex: from a copied previous workout!)
+ * @property referenceSection: A reference section, ex: one this was copied from or (in theory) one derrived from a Program
+ */
+@Serializable
+data class Section(
+    val id: ExerciseSectionId = uuid4().toString(),
+    val exerciseId: ExerciseId,
+    val primaryMovement: Movement? = null,
+    val sets: List<LBSet> = emptyList(),
+    val movements: List<Movement> = emptyList(),
+    val referenceSection: Section? = null,
+    val recommendedSets: List<RecommendedSet> = emptyList(),
+)
