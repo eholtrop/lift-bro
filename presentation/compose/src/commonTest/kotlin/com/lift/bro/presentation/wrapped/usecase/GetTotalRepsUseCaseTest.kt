@@ -20,6 +20,8 @@ class GetTotalRepsUseCaseTest {
             LBSet(id = "4", movementId = "v2", reps = 5)
         )
         val repository = FakeSetRepository(sets)
+
+
         val useCase = GetTotalRepsUseCase(repository)
 
         // When
