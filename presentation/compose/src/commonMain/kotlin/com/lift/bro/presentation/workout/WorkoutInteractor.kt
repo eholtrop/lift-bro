@@ -295,7 +295,7 @@ val WorkoutReducer: Reducer<CreateWorkoutState, CreateWorkoutEvent> = Reducer { 
                                                 recommendedSetId = "",
                                                 reps = lastSet?.set?.reps ?: 1,
                                                 weight = lastSet?.set?.weight ?: 45.0,
-                                                movement = section.primaryMovement
+                                                movement = lastSet?.movement ?: section.primaryMovement
                                             )
                                         ) +
                                         section.sets.filterIsInstance<WorkoutSet.Current>().filter {
