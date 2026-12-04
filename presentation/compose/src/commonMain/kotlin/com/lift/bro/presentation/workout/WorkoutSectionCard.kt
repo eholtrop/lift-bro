@@ -212,9 +212,8 @@ fun WorkoutSectionCard(
             }
 
             LaunchedEffect(currentAnchor) {
-                val target = currentAnchor ?: return@LaunchedEffect
-                windowPosition.snapTo(target.offset)
-                windowSize.snapTo(target.size)
+                windowPosition.snapTo(currentAnchor?.offset ?: Offset.Zero)
+                windowSize.snapTo(currentAnchor?.size ?: Size.Zero)
             }
 
             Box(
@@ -393,16 +392,6 @@ fun WorkoutSectionCard(
                                 AnimatedContent(
                                     targetState = sectionSet,
                                     modifier = Modifier
-//                                        .onLayoutRectChanged(
-//                                            debounceMillis = 0
-//                                        ) {
-//                                            if (sectionSet is WorkoutSet.Current) {
-//                                                currentAnchor = AnchorRect(
-//                                                    offset = it.positionInRoot.toOffset() - (containerCoordinates?.positionInRoot?.toOffset() ?: Offset.Zero),
-//                                                    size = it.boundsInRoot.size.toSize(),
-//                                                )
-//                                            }
-//                                        }
                                         .onGloballyPositioned {
                                             if (sectionSet is WorkoutSet.Current) {
                                                 currentAnchor = AnchorRect(
